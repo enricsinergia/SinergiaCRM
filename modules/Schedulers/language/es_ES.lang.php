@@ -163,6 +163,19 @@ $mod_strings = array(
 
     'LBL_SCHEDULER_TIMES' => 'Horarios del Calendarizador',
     'LBL_SYNCGOOGLECALENDAR' => 'Sincronizar los calendarios de Google',
+
+    // STIC-Custom 20261228 - Ejecutar una tarea programada a demanda
+    // https://github.com/SinergiaTIC/SinergiaCRM/pull/XXXX
+    'LBL_RUN_NOW' => 'Ejecutar ahora',
+    'LBL_RUN_NOW_CONFIRM' => '¿Ejecutar esta tarea programada ahora? Se ejecutará de inmediato y puede tardar en completarse.',
+    'LBL_RUN_NOW_SUCCESS' => 'La tarea programada "%s" se ha ejecutado correctamente.',
+    'LBL_RUN_NOW_FAILURE' => 'La tarea programada "%s" ha finalizado con errores. Consulte el registro de trabajo para más detalles.',
+    'LBL_RUN_NOW_NOT_FOUND' => 'No se ha encontrado la tarea programada.',
+    'LBL_RUN_NOW_DENIED' => 'No tiene permisos para ejecutar tareas programadas.',
+    'LBL_RUN_ONLY_ACTIVE' => 'Solo se pueden ejecutar manualmente las tareas programadas activas.',
+    'LBL_RUN_NOW_INVALID_TARGET' => 'La tarea programada "%s" apunta a una función de trabajo inexistente y no se puede ejecutar.',
+    'LBL_RUN_NOW_ABORTED' => 'La ejecución de la tarea programada se ha interrumpido por un error fatal. Consulte el registro de trabajo para más detalles.',
+    // END STIC-Custom
 );
 
 global $sugar_config;

@@ -121,5 +121,16 @@ $listViewDefs['Schedulers'] = array (
     'width' => '10%',
     'default' => true,
   ),
+  // STIC-Custom 20261228 - Add a "run now" action button to each row
+  // https://github.com/SinergiaTIC/SinergiaCRM/pull/XXXX
+  'RUN_NOW' =>
+  array (
+    'width' => '5%',
+    'label' => 'LBL_RUN_NOW',
+    'sortable' => false,
+    'link' => false,
+    'default' => true,
+    'customCode' => '<a href="javascript:void(0)" class="stic-run-now" onclick="return sticSchedulerRunNow(this, \'{$ID}\');"><span class="suitepicon suitepicon-module-schedulers"></span></a>',
+  ),
 );
 // END STIC-Custom
