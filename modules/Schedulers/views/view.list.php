@@ -52,5 +52,18 @@ class SchedulersViewList extends ViewList
         if (!isset($this->options['show_all']) || !($this->options['show_all'] === false)) {
             $this->seed->displayCronInstructions();
         }
+
+        // STIC-Custom 20261228 - Load the module javascript in the list view
+        // It is needed by the "run now" action button added to each row.
+        // List view customCode does not evaluate Smarty, so translated labels
+        // are injected as a global variable for the JS function.
+        // https://github.com/SinergiaTIC/SinergiaCRM/pull/XXXX
+        $sticRunNowLabels = array(
+            'title' => translate('LBL_RUN_NOW', 'Schedulers'),
+            'confirm' => translate('LBL_RUN_NOW_CONFIRM', 'Schedulers'),
+        );
+        echo '<script type="text/javascript">var STIC_SCHEDULERS_RUN_NOW = ' . json_encode($sticRunNowLabels) . ';</script>';
+        echo '<script type="text/javascript" src="' . getJSPath('modules/Schedulers/Schedulers.js') . '"></script>';
+        // END STIC-Custom
     }
 }

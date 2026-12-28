@@ -163,6 +163,19 @@ $mod_strings = array(
 
     'LBL_SCHEDULER_TIMES' => 'Scheduler Times',
     'LBL_SYNCGOOGLECALENDAR' => 'Sync Google Calendars',
+
+    // STIC-Custom 20261228 - Run a scheduled task on demand
+    // https://github.com/SinergiaTIC/SinergiaCRM/pull/XXXX
+    'LBL_RUN_NOW' => 'Run Now',
+    'LBL_RUN_NOW_CONFIRM' => 'Run this scheduled task now? It will be executed immediately and may take some time to complete.',
+    'LBL_RUN_NOW_SUCCESS' => 'The scheduled task "%s" has been executed successfully.',
+    'LBL_RUN_NOW_FAILURE' => 'The scheduled task "%s" has finished with errors. Check the job log for more details.',
+    'LBL_RUN_NOW_NOT_FOUND' => 'Scheduled task not found.',
+    'LBL_RUN_NOW_DENIED' => 'You are not allowed to run scheduled tasks.',
+    'LBL_RUN_ONLY_ACTIVE' => 'Only active scheduled tasks can be run manually.',
+    'LBL_RUN_NOW_INVALID_TARGET' => 'The scheduled task "%s" points to a non-existent job function and cannot be run.',
+    'LBL_RUN_NOW_ABORTED' => 'The scheduled task execution was aborted by a fatal error. Check the job log for more details.',
+    // END STIC-Custom
 );
 
 global $sugar_config;

@@ -109,6 +109,24 @@ $viewdefs['Schedulers']['DetailView'] = array (
           'field' => '30',
         ),
       ),
+      // STIC-Custom 20261228 - Add a "run now" button to the detail view
+      // Default buttons (EDIT, DUPLICATE, DELETE) are explicitly listed because
+      // defining form buttons replaces the whole default set (see STIC#620)
+      // https://github.com/SinergiaTIC/SinergiaCRM/pull/XXXX
+      'form' => 
+      array (
+        'buttons' => 
+        array (
+          0 => 'EDIT',
+          1 => 'DUPLICATE',
+          2 => 'DELETE',
+          3 => 
+          array (
+            'customCode' => '<input title="{$MOD.LBL_RUN_NOW}" class="button" type="button" name="run_now" id="run_now" value="{$MOD.LBL_RUN_NOW}" data-confirm="{$MOD.LBL_RUN_NOW_CONFIRM}" onclick="return sticSchedulerRunNow(this, \'{$fields.id.value}\');"/>',
+          ),
+        ),
+      ),
+      // END STIC-Custom
       'includes' => 
       array (
         0 => 

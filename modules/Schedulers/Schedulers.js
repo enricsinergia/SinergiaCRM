@@ -51,3 +51,33 @@ function allDays(){var toggle=document.getElementById("all");var m=document.getE
 function updateVisibility(){if($('#adv_interval').is(':checked')){$('#job_interval_advanced').parent().parent().show();$('#job_interval_basic').parent().parent().hide();$('#LBL_ADV_OPTIONS').show();}else{$('#job_interval_advanced').parent().parent().hide();$('#job_interval_basic').parent().parent().show();$('#LBL_ADV_OPTIONS').hide();}}
 function initScheduler(){if(typeof(adv_interval)!="undefined"&&adv_interval){$('#adv_interval').prop("checked",true);}}
 $('#EditView_tabs').ready(function(){initScheduler();updateVisibility();});$('#adv_interval').ready(function(){$('#adv_interval').click(updateVisibility);});
+// STIC-Custom 20261228 - Run a scheduled task on demand from the Schedulers list and detail views
+// https://github.com/SinergiaTIC/SinergiaCRM/pull/XXXX
+/**
+ * Runs a scheduled task on demand after asking the user for confirmation.
+ * The confirmation message is taken from the data-confirm attribute of the
+ * clicked element, which is already translated by the server.
+ *
+ * @param element el The clicked element
+ * @param string record Scheduler record id
+ * @return boolean Always false to avoid default link behavior
+ */
+function sticSchedulerRunNow(el, record) {
+    // The confirmation message comes from the data-confirm attribute (detail view)
+    // or from the STIC_SCHEDULERS_RUN_NOW global variable (list view)
+    var msg = el.getAttribute('data-confirm');
+    if (!msg && typeof STIC_SCHEDULERS_RUN_NOW !== 'undefined') {
+        msg = STIC_SCHEDULERS_RUN_NOW.confirm;
+    }
+    if (confirm(msg)) {
+        window.location = 'index.php?module=Schedulers&action=runnow&record=' + encodeURIComponent(record);
+    }
+    return false;
+}
+// Set the button title in the list view, where Smarty labels are not available
+$(document).ready(function() {
+    if (typeof STIC_SCHEDULERS_RUN_NOW !== 'undefined') {
+        $('a.stic-run-now').attr('title', STIC_SCHEDULERS_RUN_NOW.title);
+    }
+});
+// END STIC-Custom
